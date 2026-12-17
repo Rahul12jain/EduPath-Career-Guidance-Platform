@@ -1,0 +1,21 @@
+name: EduPath CICD Automation
+
+on:
+  push:
+    branches: [main]
+
+  workflow_dispatch:
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Welcome Message
+        run: echo "Welcome to EduPath CI/CD"
+
+      - name: Check Node.js
+        run: node --version
+
+      - name: Check Docker
+        run: docker --version
