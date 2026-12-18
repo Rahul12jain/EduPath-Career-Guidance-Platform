@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState} from "react";
 import { Link } from "react-router-dom";
 import { careerFields } from "../data/careerFields";
 import API from "../services/api";
@@ -76,7 +76,6 @@ const careerSkillWeights = {
 
 // Radar chart component using SVG
 function RadarChart({ data, size = 300 }) {
-  const canvasRef = useRef(null);
   const center = size / 2;
   const radius = size / 2 - 40;
   const levels = 5;

@@ -8,16 +8,17 @@ import API from "../services/api";
 function Navbar() {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
-  const [user, setUser] = useState(null);
+  const [userData, setUser] = useState(null);
+  const user = token ? userData : null;
   const [showDropdown, setShowDropdown] = useState(false);
   const dropdownRef = useRef(null);
+  
 
   const token = localStorage.getItem("token");
 
   // Fetch user profile if logged in
   useEffect(() => {
     if (!token) {
-      setUser(null);
       return;
     }
 
