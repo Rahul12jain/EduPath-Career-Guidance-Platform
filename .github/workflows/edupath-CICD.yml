@@ -1,21 +1,92 @@
+# name: EduPath CICD Automation
+
+# on:
+#   push:
+#     branches: [main]
+
+#   workflow_dispatch:
+
+# jobs:
+#   first-job:
+#     runs-on: ubuntu-latest
+
+#     steps:
+#       - name: Welcome Message
+#         run: echo "Welcome to EduPath CI/CD"
+
+#       - name: Check Node.js
+#         run: node --version
+
+#       - name: Check Docker
+#         run: docker --version
+
+
+
 name: EduPath CICD Automation
 
 on:
   push:
     branches: [main]
 
+  pull_request:
+    branches: [main]
+
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  first-job:
+
+  frontend-ci:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: ./frontend
+
     steps:
-      - name: Welcome Message
-        run: echo "Welcome to EduPath CI/CD"
+      - name: Checkout source code
+        uses: actions/checkout@v6
 
-      - name: Check Node.js
-        run: node --version
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
 
-      - name: Check Docker
-        run: docker --version
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Check frontend lint
+        run: npm run lint --if-present
+
+      - name: Build frontend
+        run: npm run build
+
+
+  backend-ci:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./backend
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Install backend dependencies
+        run: npm ci
+
+      - name: Check backend syntax
+        run: |
+          git ls-files -z -- '*.js' '*.mjs' '*.cjs' |
+          xargs -0 -r -n 1 node --check
+
+      - name: Check backend lint
+        run: npm run lint --if-present
