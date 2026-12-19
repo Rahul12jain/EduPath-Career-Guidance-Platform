@@ -9,23 +9,37 @@ function Navbar() {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [userData, setUser] = useState(null);
-  const user = token ? userData : null;
   const [showDropdown, setShowDropdown] = useState(false);
   const dropdownRef = useRef(null);
   
 
   const token = localStorage.getItem("token");
+  const user = token ? userData : null;
 
   // Fetch user profile if logged in
-  useEffect(() => {
-    if (!token) {
-      return;
-    }
+ useEffect(() => {
+   if (!token) {
+     return;
+   }
 
-    API.get("/auth/profile")
-      .then((res) => setUser(res.data))
-      .catch(() => setUser(null));
-  }, [token]);
+   let ignore = false;
+
+   API.get("/auth/profile")
+     .then((res) => {
+       if (!ignore) {
+         setUser(res.data);
+       }
+     })
+     .catch(() => {
+       if (!ignore) {
+         setUser(null);
+       }
+     });
+
+   return () => {
+     ignore = true;
+   };
+ }, [token]);
 
   // Close dropdown when clicking outside
   useEffect(() => {
