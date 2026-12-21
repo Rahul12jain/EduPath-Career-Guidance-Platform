@@ -36,7 +36,7 @@ function Hero() {
       {/* Right Illustration */}
       <div className="max-w-md">
         <img
-          src="https://illustrations.popsy.co/blue/student-graduation.svg"
+          src="https://plus.unsplash.com/premium_photo-1713296255442-e9338f42aad8?q=80&w=722&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
           alt="Career Guidance Illustration"
           className="w-full"
         />
